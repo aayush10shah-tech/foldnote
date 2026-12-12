@@ -2,7 +2,7 @@
 
 **A whole lesson, folded into one link.** A teacher writes a short lesson and a few questions. Foldnote packs all of it into a single link that travels by text message, WhatsApp or a printed QR code. On the student's phone the lesson opens even with no internet. After the quiz the student gets a short code and texts it back, so the teacher knows who did the lesson without anyone needing a data plan.
 
-Live: https://aayush10shah-tech.github.io/foldnote/ · Built for **unihacks** (Girls' Education track) by Aayush Shah.
+Live: https://aayush10shah-tech.github.io/foldnote/ · Demo video: https://youtu.be/lW9qZZyIDb4 · Built for **unihacks** (Girls' Education track) by Aayush Shah.
 
 ## Who it is for
 
