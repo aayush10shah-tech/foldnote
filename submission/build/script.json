@@ -1,0 +1,14 @@
+[
+ {"scene":"hook","pre":0.6,"lines":[["In a lot of homes, there is one phone for the whole family, and it is not always online.",0.3],["When a girl has to stay home, to look after a little brother, or because school is far away, the lesson usually stays at school.",0.8]]},
+ {"scene":"title","pre":0.2,"lines":[["This is Foldnote.",0.3],["It folds a whole lesson, and a short quiz, into one link.",0.8]]},
+ {"scene":"write","pre":0.2,"lines":[["A teacher writes the lesson in plain words, and adds a few questions.",0.3],["While they type, Foldnote shows how long the link is getting.",0.6]]},
+ {"scene":"fold","pre":0.1,"lines":[["This whole page folds into a link about seven hundred characters long. That is five text messages.",0.7]]},
+ {"scene":"paper","pre":0.1,"lines":[["The teacher can send it as a text, or on WhatsApp, or print it. The paper copy has the whole lesson, and a QR code.",0.7]]},
+ {"scene":"offline","pre":0.1,"lines":[["At home, the phone has no internet. The link still opens.",0.25],["The lesson is inside the link, and Foldnote saved itself on the phone the first time it was opened.",0.7]]},
+ {"scene":"quiz","pre":0.1,"lines":[["The student reads, then checks herself. The buttons are big, for a small, shared screen.",0.6]]},
+ {"scene":"code","pre":0.1,"lines":[["Then she gets a short code: the lesson, her number in the class register, and her answers. Never her name.",0.25],["She texts it back. A text message needs no data plan.",0.7]]},
+ {"scene":"tally","pre":0.1,"lines":[["The teacher pastes in the replies. Foldnote checks every code for typos, marks it, and shows which question the class found hardest.",0.7]]},
+ {"scene":"how","pre":0.2,"lines":[["There is no server and no account. Everything after the hash sign stays on the phone. Browsers never send it to a website.",0.7]]},
+ {"scene":"measure","pre":0.2,"lines":[["This is a prototype. So far I have only tested it with made-up lessons and replies.",0.25],["To know if it really helps, I would try it with one class for a month, and count how many lessons come back on the days a girl is absent.",0.8]]},
+ {"scene":"close","pre":0.2,"lines":[["Foldnote. The lesson goes home with her.",2.6]]}
+]

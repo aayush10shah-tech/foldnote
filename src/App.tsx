@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { decodeLesson, encodeLesson, lessonId, linkFor, LIMITS, type Lesson } from './codec';
+import { checkLesson, decodeLesson, lessonId, linkFor, LIMITS, packLesson, type Lesson } from './codec';
 import { EXAMPLES } from './examples';
 import { Qr, qrInfo } from './Qr';
 import { findReturns, makeReturn, tally } from './returns';
@@ -91,10 +91,13 @@ function Write() {
   useEffect(() => {
     localStorage.setItem(draftKey, JSON.stringify(lesson));
     let live = true;
-    encodeLesson(lesson).then(
-      (c) => live && (setCode(c), setErr('')),
-      (e: Error) => live && (setCode(''), setErr(e.message)),
-    );
+    try {
+      checkLesson(lesson);
+      setErr('');
+    } catch (e) {
+      setErr((e as Error).message);
+    }
+    packLesson(lesson).then((c) => live && setCode(c));
     return () => {
       live = false;
     };
@@ -104,7 +107,7 @@ function Write() {
   const sms = useMemo(() => smsCount(link), [link]);
   const qr = useMemo(() => (link ? qrInfo(link) : null), [link]);
   const raw = lesson.title.length + lesson.body.length + lesson.questions.reduce((n, q) => n + q.q.length + q.options.join('').length, 0);
-  const keep = () => code && saveLesson({ code, id: lessonId(code), title: lesson.title.trim(), at: Date.now() });
+  const keep = () => code && !err && saveLesson({ code, id: lessonId(code), title: lesson.title.trim(), at: Date.now() });
   const flash = (t: string) => (setNote(t), setTimeout(() => setNote(''), 2500));
   const up = (f: (l: Lesson) => void) => setLesson((l) => {
     const n = structuredClone(l);
@@ -169,9 +172,7 @@ function Write() {
 
       <aside className="fold-panel" aria-label="Send it">
         <h2>Folded into one link</h2>
-        {err ? (
-          <p className="warn">{err}</p>
-        ) : (
+        {code && (
           <>
             <dl className="meter">
               <div><dt>Characters typed</dt><dd>{raw.toLocaleString()}</dd></div>
@@ -184,7 +185,8 @@ function Write() {
                 <li key={i}><span>{i + 1}/{slips.length}</span><code>{s}</code></li>
               ))}
             </ol>
-            <div className="actions">
+            {err && <p className="warn">Before you send it: {err}</p>}
+            <div className={'actions' + (err ? ' off' : '')} aria-disabled={err ? true : undefined}>
               <button className="primary" id="copy" onClick={async () => (keep(), flash((await copy(link)) ? 'Link copied. Paste it into a text or WhatsApp message.' : 'Copy failed. Select the link and copy it by hand.'))}>Copy link</button>
               <a className="button" href={`sms:?&body=${encodeURIComponent(link)}`} onClick={keep}>Send as a text</a>
               <button onClick={() => (keep(), print())}>Print a paper copy</button>
@@ -199,7 +201,7 @@ function Write() {
         )}
       </aside>
 
-      {code && <PrintSheet lesson={lesson} link={link} />}
+      {code && !err && <PrintSheet lesson={lesson} link={link} />}
     </main>
   );
 }

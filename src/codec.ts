@@ -54,6 +54,11 @@ export function checkLesson(l: Lesson): void {
 
 export async function encodeLesson(l: Lesson): Promise<string> {
   checkLesson(l);
+  return packLesson(l);
+}
+
+/** Packs without checking, so the size meter can update while the teacher is still typing. */
+export async function packLesson(l: Lesson): Promise<string> {
   const packed = JSON.stringify([l.title.trim(), l.body.trim(), l.questions.map((q) => [q.q.trim(), q.options.map((o) => o.trim()), q.answer])]);
   return VERSION + toBase64Url(await pipe(enc.encode(packed), new CompressionStream('deflate-raw')));
 }

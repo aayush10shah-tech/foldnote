@@ -71,6 +71,7 @@ textarea { font-family: var(--serif); line-height: 1.55; resize: vertical; }
 .slips li span { font: 700 0.75rem var(--mono); }
 .slips code { font-family: var(--mono); word-break: break-all; line-height: 1.35; color: #44506e; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.actions.off { opacity: 0.4; pointer-events: none; }
 .note { min-height: 1.4rem; margin: 0.5rem 0; font-size: 0.9rem; color: var(--ok); }
 .warn { color: var(--margin); font-weight: 600; }
 .qr-wrap { display: grid; grid-template-columns: 150px 1fr; gap: 1rem; align-items: center; border-top: 1px dashed var(--line); padding-top: 1rem; font-size: 0.88rem; color: var(--pencil); }

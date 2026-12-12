@@ -17,7 +17,7 @@ await t.goto(BASE); await t.evaluate(() => localStorage.clear()); await t.reload
 await t.click('text=a blank page'); let f = 0;
 const frame = async () => t.screenshot({ path: `work/type/${String(f++).padStart(3, '0')}.png` });
 await frame();
-for (const ch of 'Why the Moon changes shape') { await t.type('#title', ch); await frame(); }
+for (const ch of 'Why the Moon changes shape') { await t.type('#title', ch); if (/[ e]/.test(ch)) await frame(); }
 const { EXAMPLES } = await import('./work/examples.mjs');
 const paras = EXAMPLES[0].body.split('\n\n'); let acc = '';
 for (const p of paras) { acc += (acc ? '\n\n' : '') + p; await t.fill('#body', acc); await t.waitForTimeout(150); for (let k = 0; k < 6; k++) await frame(); }
@@ -55,7 +55,7 @@ const sample = await t.inputValue('#replies'); await t.fill('#replies', sample +
 await t.waitForTimeout(400); const summary = await t.textContent('#summary'); console.log(await t.$$eval('tbody tr', (r) => r.map((x) => x.innerText.replace(/\s+/g, ' '))));
 ok(summary.startsWith('9 returned'), `counter: ${summary}`);
 ok((await t.locator('tr.typo').count()) === 1, 'mistyped code is flagged');
-await t.evaluate(() => scrollTo(0, 0)); await t.screenshot({ path: `${SHOTS}/07-count-replies.png`, fullPage: true });
+await t.evaluate(() => scrollTo(0, 0)); await t.screenshot({ path: `${SHOTS}/07-count-replies.png`, fullPage: true }); await t.locator('.results').screenshot({ path: 'work/results.png' });
 await t.goto(BASE + '#/'); await t.click('text=Sharing three rotis among four friends'); await t.waitForTimeout(300);
 await t.screenshot({ path: `${SHOTS}/02-write-fractions.png` });
 
